@@ -1,5 +1,5 @@
 provider "aws" {
-  region = "ca-central-1"
+  region = "us-east-2"
 }
 
 # Invoke the modular compliance bucket creation tier cleanly

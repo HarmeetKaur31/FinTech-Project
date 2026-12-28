@@ -1,8 +1,8 @@
 terraform {
   backend "s3" {
-    bucket         = "sample-remotestate-bucket"
+    bucket         = "chandigarh-dec-2026-tfstate"
     key            = "product-name/envs/prod/s3.tfstate"
-    region         = "ca-central-1"
+    region         = "us-east-2"
     encrypt        = true
     
     # Enable new native locking
