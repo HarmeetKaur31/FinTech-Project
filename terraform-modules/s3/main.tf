@@ -12,7 +12,7 @@ module "infrastructure_compliance_storage" {
     #"harmeet-2026-tfstate",
     #"harmeet-dvc-data-lake",
     #"harmeet-rawdata-applog",
-    "sample-remotestate-bucket"
+    "harmeet-sample-remotestate-bucket"
   ]
 }
 
