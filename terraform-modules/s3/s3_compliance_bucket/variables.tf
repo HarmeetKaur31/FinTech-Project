@@ -8,3 +8,13 @@ variable "environment" {
   description = "Deployment environment namespace prefix (e.g. production, staging)"
   default     = "production"
 }
+
+variable "enable_versioning" {
+  type    = bool
+  default = false
+}
+
+variable "enable_lifecycle" {
+  type    = bool
+  default = false
+}

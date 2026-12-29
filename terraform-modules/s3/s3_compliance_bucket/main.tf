@@ -12,8 +12,8 @@ resource "aws_s3_bucket" "compliance_bucket" {
 
 # 2. Bind strict versioning rules to every generated bucket resource
 resource "aws_s3_bucket_versioning" "bucket_versioning" {
-  for_each = aws_s3_bucket.compliance_bucket
-  bucket   = each.value.id
+  for_each = var.enable_versioning ? toset(var.bucket_names) : toset([])
+  bucket   = aws_s3_bucket.compliance_bucket[each.key].id
 
   versioning_configuration {
     status = "Enabled"
@@ -56,4 +56,5 @@ resource "aws_s3_bucket_lifecycle_configuration" "bucket_lifecycle" {
       noncurrent_days = 180
     }
   }
+  
 }
