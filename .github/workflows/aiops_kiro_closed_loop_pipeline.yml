@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened, edited] # 🔑 FIXED: Removed synchronize to prevent PR loop re-triggers
     paths:
-      - 'demo/**'
+      - 'terraform-modules/demo/**'
     branches:
       - main
 
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: demo
+        working-directory: terraform-modules/demo
         
     permissions:
       contents: write
@@ -110,7 +110,7 @@ jobs:
           kiro-cli chat \
             --trust-all-tools \
             --no-interactive \
-            "Review the infrastructure vulnerabilities logged in checkov_report.json. Apply the exact HCL fixes to main.tf matching the structural requirements outlined in the file ../.kiro/security-guardrails.md by enabling encryption, setting encrypted to true and mapping the associated KMS Key ARN properly."
+            "Review the infrastructure vulnerabilities logged in checkov_report.json. Apply the exact HCL fixes to main.tf matching the structural requirements outlined in the file ../../.kiro/security-guardrails.md by enabling encryption, setting encrypted to true and mapping the associated KMS Key ARN properly."
 
       # 5. COMMIT CLEAN CODE BACK TO PR
       - name: Commit & Push Patches to PR Branch
