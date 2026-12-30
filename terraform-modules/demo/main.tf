@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------- #
 # Use this project to provision: this creates an AWS Elastic File System (EFS) environment that deliberately breaks standard enterprise cloud compliance checks (like Checkov's CKV_AWS_184 and CKV_AWS_15 rules)
-# AUTHOR: Harmeet 
+# AUTHOR: Harmeet
 # ------------------------------------------------------------------- #
 
 provider "aws" {
@@ -47,10 +47,11 @@ resource "aws_kms_key" "efs_cmk" {
   }
 }
 
+# ❌ Violation 1: EFS File System deployed without encryption enabled
 resource "aws_efs_file_system" "demo_efs" {
   creation_token = "harmeet-aiops-demo"
-  encrypted      = true
-  kms_key_id     = aws_kms_key.efs_cmk.arn
+  encrypted      = false # Explicit policy violation (Should be true)
+  #kms_key_id     = aws_kms_key.efs_cmk.arn
 
   tags = {
     Name        = "harmeet-sandbox-efs"
@@ -58,10 +59,11 @@ resource "aws_efs_file_system" "demo_efs" {
   }
 }
 
+# ❌ Violation 2: Backup policy is explicitly disabled
 resource "aws_efs_backup_policy" "policy" {
   file_system_id = aws_efs_file_system.demo_efs.id
 
   backup_policy {
-    status = "ENABLED"
+    status = "DISABLED" # Explicit policy violation (Should be ENABLED)
   }
 }
